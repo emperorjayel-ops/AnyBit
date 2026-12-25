@@ -15,6 +15,11 @@
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function signedIn() { var a = get(AKEY), s = get(SKEY); return !!(a && s && s === a.email); }
+  /* The delivery side opens only for an account that completed the DELIVERY
+     sign-up — FinSwap + SoFi confirmed, identity/background check agreed, and
+     the Delivery Agreement accepted. A user-side account alone does not open
+     it: the delivery steps still have to be completed on the Sign Up tab. */
+  function deliveryReady() { var a = get(AKEY), s = get(SKEY); return !!(a && s && s === a.email && a.idCheck === true && a.agreement === true); }
 
   var CSS = [
     ".od-gate{position:fixed;inset:0;z-index:2147483600;overflow-y:auto;background:radial-gradient(1200px 600px at 80% -10%,rgba(245,196,81,.14),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(55,224,200,.10),transparent 55%),#070a14;color:#eef1ff;font-family:\"Avenir Next\",\"Segoe UI\",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding:28px 16px 48px}",
@@ -155,13 +160,17 @@
         err.textContent = "That email and password do not match the account on this device.";
         err.hidden = false; return;
       }
+      if (acct.idCheck !== true || acct.agreement !== true) {
+        err.textContent = "This account has not finished the delivery sign-up steps yet. Complete the Sign Up form — including the identity and background check and the Delivery Agreement — to open the delivery side.";
+        err.hidden = false; show("up"); return;
+      }
       set(SKEY, email);
       location.reload();
     });
   }
 
   function init() {
-    if (signedIn()) { addSignOut(); return; }
+    if (deliveryReady()) { addSignOut(); return; }
     showGate();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
