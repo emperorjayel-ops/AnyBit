@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Delivery Agreement — AnyBit Delivery Side</title>
+<meta name="description" content="The AnyBit Delivery Agreement: the identity and background check, FinSwap and SoFi accounts, the SoFi purchase-money flow, and payout terms a delivery person accepts at sign-up, before delivery status activates.">
+<meta name="theme-color" content="#070a14">
+<link rel="stylesheet" href="../app.css">
+<link rel="manifest" href="../manifest.webmanifest">
+</head>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="../index.html">AnyBit</a><div class="om-links"><a href="index.html">Delivery Home</a><a href="orders.html">Orders</a><a href="earnings.html">Earnings</a><a href="agreement.html" aria-current="page">Agreement</a><a href="../user.html">User Side</a><a href="../terms.html">Terms</a></div><a class="om-back" href="../index.html">← Back to AnyBit</a></nav>
+<div class="wrap">
+  <header>
+    <div class="mark">OD</div>
+    <div><b>AnyBit</b><span>Delivery Side — Agreement</span></div>
+  </header>
+
+  <div class="kicker">Delivery side — agreement</div>
+  <h1>The Delivery <em>Agreement.</em></h1>
+  <p class="lede">This is the agreement a delivery person accepts at sign-up, before delivery status activates.</p>
+
+  <div class="panel">
+    <h2>The check</h2>
+    <ul class="rules">
+      <li><b>Identity and background check.</b> Delivery people handle purchase money, so every delivery person passes the same identity and background check Omni Rides drivers and Sleep Over hosts pass, before they can take orders.</li>
+      <li>Your delivery account starts <b>pending</b>. Delivery status activates only after your check clears, you accept this agreement, and Omni-Present Solutions approves your account.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Your accounts</h2>
+    <ul class="rules">
+      <li><b>Every delivery person must have a FinSwap account and a SoFi account.</b> No accounts, no orders.</li>
+      <li>Never enter a private key or seed phrase anywhere in this app. AnyBit never asks for one.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>How the money runs</h2>
+    <ul class="rules">
+      <li>The customer pays in Bitcoin. The Bitcoin goes to Omni-Present Solutions' SoFi account.</li>
+      <li>Omni-Present Solutions sends the purchase money for your order to <b>your SoFi account</b>. You pay at the store with <b>your SoFi card</b>.</li>
+      <li>The purchase money is for that order's items at the store — it is not your pay.</li>
+      <li><b>Your pay:</b> average payout per delivery is $20 or more, at $0.80 per mile, paid in BTC on the blockchain. Gratuity is the customer's choice and goes to you.</li>
+      <li><b>No cash, anywhere</b> — not from the customer, not at the door.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Accept</h2>
+    <p style="margin-bottom:12px">I have read and I accept the Delivery Agreement above.</p>
+    <label for="daName" style="display:block;font-size:13.5px;font-weight:600;color:#a7b0d0;margin-bottom:6px">Type your full name to accept</label>
+    <input type="text" id="daName" autocomplete="name" style="width:100%;box-sizing:border-box;background:#0a1022;border:1px solid rgba(167,176,208,.35);border-radius:10px;color:#eef1ff;font-size:16px;padding:12px 14px;min-height:48px">
+    <p class="note" id="daErr" hidden style="background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);color:#ffb3b3;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px"></p>
+    <p class="note" id="daOk" hidden style="border:1px solid rgba(61,220,151,.4);background:rgba(61,220,151,.07);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px"></p>
+    <button class="go" id="daAccept" type="button" style="margin-top:14px">Accept — Continue</button>
+    <p style="margin-top:14px;font-size:13px;color:#a7b0d0">Honest record note: your acceptance is recorded on this device only — in this browser's local storage. It is not sent to a server, and it does not leave this device.</p>
+  </div>
+
+  <footer>
+    <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · Contact: <a href="mailto:treasurerjayel@p3smartcity.com">treasurerjayel@p3smartcity.com</a></div>
+    <div style="margin-top:6px">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
+    <div style="margin-top:6px">Created by OPS' Broker</div>
+  </footer>
+</div>
+<script src="../app.js"></script>
+<script>
+(function () {
+  var KEY = "anybit_agreement";
+  function get() { try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  var ok = document.getElementById("daOk"), err = document.getElementById("daErr"), prev = get();
+  if (prev && prev.name) {
+    ok.textContent = "Accepted on this device by " + prev.name + ". Your account stays pending until your identity and background check clears and Omni-Present Solutions approves it.";
+    ok.hidden = false;
+  }
+  document.getElementById("daAccept").addEventListener("click", function () {
+    var name = document.getElementById("daName").value.trim();
+    err.hidden = true;
+    if (!name) {
+      err.textContent = "Type your full name to accept the Delivery Agreement.";
+      err.hidden = false; return;
+    }
+    try { localStorage.setItem(KEY, JSON.stringify({ name: name, accepted: Date.now() })); } catch (e) {}
+    ok.textContent = "Accepted on this device by " + name + ". Your account stays pending until your identity and background check clears and Omni-Present Solutions approves it.";
+    ok.hidden = false;
+  });
+})();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
