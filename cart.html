@@ -29,13 +29,15 @@
     <div class="kv"><span>Delivery fee ($0.80 a mile)</span><b id="tFee">$0.00</b></div>
     <div class="kv"><span>Gratuity</span><b id="tGrat">$0.00</b></div>
     <div class="kv total"><span>Total</span><b id="tTotal">$0.00</b></div>
-    <p class="note"><b style="color:#eef1ff">Minimum order: $30.</b> Your items must total $30 or more to check out.</p>
+    <p class="note"><b style="color:#eef1ff">Minimum order: $4.00 in markup.</b> Orders must carry at least $4.00 in markup to Omni-Present Solutions at the 11% rate — that is $36.37 or more in merchandise, and a single item priced over $36.36 clears it on its own. Add items until your order's markup reaches $4.00.</p>
     <p class="note" id="minMsg" hidden></p>
     <p class="note">Custom requests and venue bookings are priced when quoted or shopped, at the shelf price with the same markup. <button class="ghost" type="button" onclick="clearCart()">Clear cart</button></p>
   </div>
 
   <div class="panel">
     <h2>Delivery details</h2>
+    <div class="fld"><label for="cFulfill">How the order gets to you</label><select id="cFulfill" onchange="syncFulfill()"><option value="local">Local Delivery — a delivery person picks it up in-store</option><option value="dropship">Drop-Ship — the supplier ships it to you</option></select></div>
+    <p class="note" id="fulfillNote">Local Delivery: a delivery person shops your order at the store and brings it to your door — $0.80 a mile, gratuity optional.</p>
     <div class="frow">
       <div class="fld"><label for="cName">Your name</label><input type="text" id="cName" autocomplete="name"></div>
       <div class="fld"><label for="cPhone">Phone</label><input type="tel" id="cPhone" autocomplete="tel"></div>
@@ -63,6 +65,7 @@
   <div class="panel">
     <h2>What happens next</h2>
     <p>When you place the order, it first pings delivery people available in your area. If nobody in your area is available, the order then pings the Omni Rides people as the fallback pool. <b style="color:#eef1ff">Refund rule: if no one picks up your order within 10 minutes, you get a refund. If your order is delivered, there is no refund.</b></p>
+    <p>Choosing Drop-Ship instead? The supplier ships the order to your address — and if the supplier never ships it, you get a refund under the same rule. Once it is delivered, there is no refund.</p>
     <button class="go" id="placeBtn" type="button" onclick="placeOrder()">Place Order</button>
     <p class="err" id="oErr" hidden></p>
     <div id="oDone"></div>
@@ -86,7 +89,19 @@ function renderLines() {
   }).join("");
 }
 function totals() {
-  return odTotals(odCart(), document.getElementById("cMiles").value, document.getElementById("cGrat").value, document.getElementById("cMode").value);
+  var fulfill = document.getElementById("cFulfill").value;
+  var mode = fulfill === "dropship" ? "dropship" : document.getElementById("cMode").value;
+  var grat = fulfill === "dropship" ? "0" : document.getElementById("cGrat").value;
+  return odTotals(odCart(), document.getElementById("cMiles").value, grat, mode);
+}
+function syncFulfill() {
+  var ds = document.getElementById("cFulfill").value === "dropship";
+  document.getElementById("cMiles").disabled = ds;
+  document.getElementById("cGrat").disabled = ds;
+  document.getElementById("fulfillNote").textContent = ds
+    ? "Drop-Ship: the supplier ships your order to your address. No per-mile delivery fee and no gratuity — there is no delivery person on a drop-ship order."
+    : "Local Delivery: a delivery person shops your order at the store and brings it to your door — $0.80 a mile, gratuity optional.";
+  recalc();
 }
 function recalc() {
   var t = totals();
@@ -98,7 +113,7 @@ function recalc() {
   document.getElementById("tTotal").textContent = odMoney(t.total);
   var cartNow = odCart(), short = odMinShort(cartNow), mm = document.getElementById("minMsg");
   if (cartNow.length && short > 0) {
-    mm.textContent = "Minimum order is $30 — add " + odMoney(short) + " more to check out.";
+    mm.textContent = "Orders must carry at least $4.00 in markup to Omni-Present Solutions. Your markup so far is " + odMoney(odMarkupTotal(cartNow)) + " — add items until the markup reaches $4.00 (" + odMoney(short) + " more in markup).";
     mm.hidden = false;
   } else { mm.textContent = ""; mm.hidden = true; }
   document.getElementById("placeBtn").disabled = !cartNow.length || short > 0;
@@ -117,13 +132,16 @@ function placeOrder() {
   var cart = odCart();
   if (!cart.length) { err.textContent = "Your cart is empty — add items from a store first."; err.hidden = false; return; }
   var short = odMinShort(cart);
-  if (short > 0) { err.textContent = "Minimum order is $30 — add " + odMoney(short) + " more to check out."; err.hidden = false; return; }
+  if (short > 0) { err.textContent = "Orders must carry at least $4.00 in markup to Omni-Present Solutions. Your markup so far is " + odMoney(odMarkupTotal(cart)) + " — add items until the markup reaches $4.00 (" + odMoney(short) + " more in markup)."; err.hidden = false; return; }
   var name = document.getElementById("cName").value.trim();
   var area = document.getElementById("cArea").value.trim();
+  var fulfill = document.getElementById("cFulfill").value;
   var mode = document.getElementById("cMode").value;
   var addr = document.getElementById("cAddr").value.trim();
-  if (!name || !area || (mode === "delivery" && !addr)) {
-    err.textContent = "Add your name, your area, and (for delivery) your address — the area is what the order pings first.";
+  if (!name || !area || ((mode === "delivery" || fulfill === "dropship") && !addr)) {
+    err.textContent = fulfill === "dropship"
+      ? "Add your name, your area, and your address — the supplier ships the order to that address."
+      : "Add your name, your area, and (for delivery) your address — the area is what the order pings first.";
     err.hidden = false; return;
   }
   err.hidden = true;
@@ -132,17 +150,20 @@ function placeOrder() {
   var order = {
     id: "OD-" + Date.now().toString(36).toUpperCase(),
     placedAt: Date.now(), name: name, phone: document.getElementById("cPhone").value.trim(),
-    mode: mode, area: area, address: addr,
+    mode: mode, fulfillment: fulfill, area: area, address: addr,
     miles: parseFloat(document.getElementById("cMiles").value) || 0,
     lines: cart, totals: t, coin: document.getElementById("cCoin").value,
-    status: "Finding delivery person", pool: "Area delivery people"
+    status: fulfill === "dropship" ? "Placed" : "Finding delivery person",
+    pool: fulfill === "dropship" ? "Drop-ship supplier" : "Area delivery people"
   };
   orders.push(order); odSaveOrders(orders); odSaveCart([]);
   renderLines(); recalc();
-  document.getElementById("oDone").innerHTML = '<div class="okbox">Order <b>' + order.id + '</b> is placed and pinging delivery people in ' +
+  document.getElementById("oDone").innerHTML = fulfill === "dropship"
+    ? '<div class="okbox">Order <b>' + order.id + '</b> is placed as a drop-ship order — the supplier ships it to your address. If the supplier never ships it, you get a refund, under the same refund rule as an order nobody picks up. Once it is delivered, there is no refund. <a href="track.html" style="color:#eef1ff">Track your order</a>.</div>'
+    : '<div class="okbox">Order <b>' + order.id + '</b> is placed and pinging delivery people in ' +
     odEsc(area) + '. If nobody there is available, it pings the Omni Rides people next. If no one picks it up within 10 minutes, you get a refund. Once it is delivered, there is no refund. <a href="track.html" style="color:#eef1ff">Track your order</a>.</div>';
 }
-renderLines(); recalc(); showPay();
+renderLines(); recalc(); showPay(); syncFulfill();
 </script>
 <script src="auth.js"></script>
 </body>
