@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
-<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="index.html">AnyBit</a><div class="om-links"><a href="user.html">Order</a><a href="cart.html">Cart</a><a href="track.html" aria-current="page">Track Order</a><a href="delivery/index.html">Delivery Side</a><a href="about.html">About</a><a href="terms.html">Terms</a></div><a class="om-back" href="index.html">← Back to AnyBit</a></nav>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="index.html">AnyBit</a><div class="om-links"><a href="user.html">Order</a><a href="search.html">Search</a><a href="cart.html">Cart</a><a href="track.html" aria-current="page">Track Order</a><a href="delivery/index.html">Delivery Side</a><a href="about.html">About</a><a href="terms.html">Terms</a></div><a class="om-back" href="index.html">← Back to AnyBit</a></nav>
 <div class="wrap">
   <header>
     <img class="mark" src="logo.jpg" alt="AnyBit logo">
@@ -53,18 +53,31 @@ function render() {
   }
   box.innerHTML = orders.slice().reverse().map(function (o) {
     var mins = Math.max(0, Math.floor((Date.now() - o.placedAt) / 60000));
-    var poolNote = o.status === "Refunded"
-      ? "No delivery person picked this order up within 10 minutes, so it was refunded under the 10-minute refund rule."
-      : (o.status === "Finding delivery person"
-        ? "Pinging: " + odEsc(o.pool || "Area delivery people") + " · " + mins + " min in. The 10-minute refund clock is running."
-        : "Picked up by the delivery side. Paid in " + odEsc(o.coin) + " — payment went to Omni-Present Solutions, Inc., and the delivery person is paid from it.");
-    if (o.status === "Delivered") poolNote += " This order was delivered, so there is no refund.";
+    var poolNote;
+    if (o.fulfillment === "dropship") {
+      poolNote = o.status === "Refunded"
+        ? "The supplier never shipped this order, so it was refunded under the refund rule — the same rule as an order nobody picks up."
+        : (o.status === "Delivered"
+          ? "Shipped by the supplier and delivered. Paid in " + odEsc(o.coin) + " — payment went to Omni-Present Solutions, Inc. This order was delivered, so there is no refund."
+          : "With the supplier, shipping to your address. If the supplier never ships it, you get a refund — back in the coin you paid, on the blockchain.");
+    } else {
+      poolNote = o.status === "Refunded"
+        ? "No delivery person picked this order up within 10 minutes, so it was refunded under the 10-minute refund rule."
+        : (o.status === "Finding delivery person"
+          ? "Pinging: " + odEsc(o.pool || "Area delivery people") + " · " + mins + " min in. The 10-minute refund clock is running."
+          : "Picked up by the delivery side. Paid in " + odEsc(o.coin) + " — payment went to Omni-Present Solutions, Inc., and the delivery person is paid from it.");
+      if (o.status === "Delivered") poolNote += " This order was delivered, so there is no refund.";
+    }
     var items = o.lines.map(function (l) { return odEsc(l.store) + " — " + odEsc(l.name) + " × " + l.qty; }).join("<br>");
     return '<div class="panel"><h2>Order ' + o.id + '</h2>' +
       '<div class="kv"><span>Placed</span><b>' + new Date(o.placedAt).toLocaleString() + '</b></div>' +
       '<div class="kv"><span>Area</span><b>' + odEsc(o.area) + '</b></div>' +
+      '<div class="kv"><span>Fulfillment</span><b>' + (o.fulfillment === "dropship" ? "Drop-Ship — the supplier ships it" : "Local Delivery — a delivery person picks it up in-store") + '</b></div>' +
       '<div class="kv"><span>Total</span><b>' + odMoney(o.totals.total) + ' · ' + odEsc(o.coin) + '</b></div>' +
-      '<p style="margin-top:8px">' + items + '</p>' + stepsHtml(o.status) +
+      '<p style="margin-top:8px">' + items + '</p>' +
+      (o.fulfillment === "dropship" && o.status !== "Refunded"
+        ? '<p style="margin-top:10px"><span class="tag y">' + odEsc(o.status) + '</span></p>'
+        : stepsHtml(o.status)) +
       '<p class="note">' + poolNote + '</p></div>';
   }).join("");
 }
