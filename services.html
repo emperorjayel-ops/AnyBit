@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Services — AnyBit | Book Services, Paid in Bitcoin</title>
+<meta name="description" content="Book services through AnyBit: home cleaning, lawn care, handyman, plumbing, electrical, auto detailing, beauty, pet services and lessons. The services do not take Bitcoin — AnyBit makes it happen. Pay in Bitcoin, PERFECTCERTS, WEALTHTICKET or BRICS COIN.">
+<meta name="theme-color" content="#070a14">
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="index.html">AnyBit</a><div class="om-links"><a href="user.html" aria-current="page">Order</a><a href="cart.html">Cart</a><a href="track.html">Track Order</a><a href="delivery/index.html">Delivery Side</a><a href="about.html">About</a><a href="terms.html">Terms</a></div><a class="om-back" href="user.html">← Back to Stores</a></nav>
+<div class="wrap">
+  <header>
+    <div class="mark">OD</div>
+    <div><b>AnyBit</b><span>Services</span></div>
+  </header>
+
+  <div class="kicker">User side — Services</div>
+  <h1>Services</h1>
+  <p class="lede">Not just goods — services too. House cleaning, lawn care, handyman work, plumbing, electrical and more. <b style="color:#eef1ff">These services do not take Bitcoin — AnyBit makes it happen:</b> you pay in coin, and Omni-Present Solutions pays the provider. Same markup, same rules as any order.</p>
+
+  <div class="panel">
+    <h2>Search services</h2>
+    <div class="searchbar"><input type="search" id="q" placeholder="Search services — try cleaning, lawn, plumbing…" aria-label="Search services" oninput="runSearch()"></div>
+    <div id="results"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Browse by category</h2>
+    <div class="catgrid">
+    <a class="cat" href="services-home.html"><h3>Home Services</h3><p>Cleaning, lawn care and gutters · 5 services</p></a>
+    <a class="cat" href="services-repairs.html"><h3>Handyman, Repairs and Moving</h3><p>Assembly, mounting and moving help · 5 services</p></a>
+    <a class="cat" href="services-trades.html"><h3>Plumbing and Electrical</h3><p>Drains, fixtures, fans and outlets · 6 services</p></a>
+    <a class="cat" href="services-auto-beauty.html"><h3>Auto and Beauty</h3><p>Detailing, barber and nails at your place · 6 services</p></a>
+    <a class="cat" href="services-pet-lessons.html"><h3>Pets and Lessons</h3><p>Walking, sitting, tutoring and music · 6 services</p></a>
+    <a class="cat" href="services-training.html"><h3>Training and Certificates</h3><p>Courses OPS offers, paid in Bitcoin — request the course you want</p></a>
+    <a class="cat" href="scholarships.html"><h3>Scholarships</h3><p>Fund or apply in Bitcoin · God's Eye $20,000 scholarship</p></a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Request a service</h2>
+    <p>Don't see it? Write it in — if a service out there does not take Bitcoin, AnyBit still makes it happen. The provider price is quoted back the same way, with the same markup.</p>
+    <div class="fld"><label for="reqText">Service you need</label><textarea id="reqText" rows="3" placeholder="The service, the job, any details"></textarea></div>
+    <div class="frow">
+      <div class="fld"><label for="reqWhere">Where the service happens</label><input type="text" id="reqWhere" placeholder="Street address"></div>
+      <div class="fld"><label for="reqWhen">When you need it</label><input type="text" id="reqWhen" placeholder="Day and time"></div>
+    </div>
+    <button class="go" type="button" onclick="addRequest()">Add Request to Cart</button>
+    <p class="err" id="reqErr" hidden></p>
+  </div>
+
+  <div class="panel">
+    <h2>Cart</h2>
+    <p><span id="cartCount">0 items</span> · provider-price subtotal <b id="cartSub" style="color:#f5c451">$0.00</b>. <a href="cart.html" style="color:#eef1ff">Go to cart &amp; checkout</a></p>
+  </div>
+
+  <footer>
+    <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · Contact: <a href="mailto:treasurerjayel@p3smartcity.com">treasurerjayel@p3smartcity.com</a></div>
+    <div style="margin-top:6px">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
+    <div style="margin-top:6px">Created by OPS' Broker</div>
+  </footer>
+</div>
+<script src="app.js"></script>
+<script>
+var STORE = "Services";
+var ITEMS = [{"name": "Home Cleaning — Standard", "desc": "Up to 3 bedrooms, kitchen and baths", "price": 99, "cat": "Home Services", "page": "services-home.html"}, {"name": "Home Cleaning — Deep Clean", "desc": "Top to bottom, move-in or move-out", "price": 179, "cat": "Home Services", "page": "services-home.html"}, {"name": "Lawn Mowing and Trimming", "desc": "Front and back yard, edges trimmed", "price": 55, "cat": "Home Services", "page": "services-home.html"}, {"name": "Yard Cleanup and Leaf Removal", "desc": "Leaves, branches and haul-away", "price": 95, "cat": "Home Services", "page": "services-home.html"}, {"name": "Gutter Cleaning", "desc": "Gutters cleared and flushed", "price": 129, "cat": "Home Services", "page": "services-home.html"}, {"name": "Handyman — Per Hour", "desc": "Small repairs, mounting, patching", "price": 65, "cat": "Handyman, Repairs and Moving", "page": "services-repairs.html"}, {"name": "Furniture Assembly", "desc": "One piece, any brand", "price": 75, "cat": "Handyman, Repairs and Moving", "page": "services-repairs.html"}, {"name": "TV Wall Mounting", "desc": "Your TV mounted and leveled", "price": 89, "cat": "Handyman, Repairs and Moving", "page": "services-repairs.html"}, {"name": "Moving Help — 2 Movers, Per Hour", "desc": "Loading, unloading and heavy lifting", "price": 110, "cat": "Handyman, Repairs and Moving", "page": "services-repairs.html"}, {"name": "Junk Removal — Pickup Load", "desc": "Furniture, appliances and debris hauled off", "price": 149, "cat": "Handyman, Repairs and Moving", "page": "services-repairs.html"}, {"name": "Drain Unclogging", "desc": "Kitchen, bath or main line", "price": 95, "cat": "Plumbing and Electrical", "page": "services-trades.html"}, {"name": "Faucet and Fixture Install", "desc": "Faucets, shower heads, toilets", "price": 120, "cat": "Plumbing and Electrical", "page": "services-trades.html"}, {"name": "Water Heater Flush", "desc": "Sediment flush and check", "price": 110, "cat": "Plumbing and Electrical", "page": "services-trades.html"}, {"name": "Ceiling Fan Install", "desc": "Install or replace, existing wiring", "price": 110, "cat": "Plumbing and Electrical", "page": "services-trades.html"}, {"name": "Light Fixture Install", "desc": "Replace or install a fixture", "price": 85, "cat": "Plumbing and Electrical", "page": "services-trades.html"}, {"name": "Outlet and Switch Repair", "desc": "Dead outlets, switches and dimmers", "price": 75, "cat": "Plumbing and Electrical", "page": "services-trades.html"}, {"name": "Full Auto Detail", "desc": "Inside and out, at your driveway", "price": 129, "cat": "Auto and Beauty", "page": "services-auto-beauty.html"}, {"name": "Exterior Wash and Wax", "desc": "Hand wash and wax at your place", "price": 69, "cat": "Auto and Beauty", "page": "services-auto-beauty.html"}, {"name": "Interior Detail", "desc": "Seats, carpets and dash, deep cleaned", "price": 89, "cat": "Auto and Beauty", "page": "services-auto-beauty.html"}, {"name": "Haircut at Your Place", "desc": "Barber comes to you", "price": 35, "cat": "Auto and Beauty", "page": "services-auto-beauty.html"}, {"name": "Beard Trim and Line-Up", "desc": "At your place, by a barber", "price": 25, "cat": "Auto and Beauty", "page": "services-auto-beauty.html"}, {"name": "Manicure and Pedicure at Home", "desc": "Full set at your place", "price": 65, "cat": "Auto and Beauty", "page": "services-auto-beauty.html"}, {"name": "Dog Walking — 30 Minutes", "desc": "Your neighborhood, your dog", "price": 20, "cat": "Pets and Lessons", "page": "services-pet-lessons.html"}, {"name": "Pet Sitting — Per Day", "desc": "Feeding, walks and check-ins at your home", "price": 45, "cat": "Pets and Lessons", "page": "services-pet-lessons.html"}, {"name": "Dog Bath and Grooming", "desc": "Bath, cut and nails", "price": 55, "cat": "Pets and Lessons", "page": "services-pet-lessons.html"}, {"name": "Math Tutoring — Per Hour", "desc": "School and test prep, at home or online", "price": 40, "cat": "Pets and Lessons", "page": "services-pet-lessons.html"}, {"name": "Music Lesson — Per Hour", "desc": "Piano, guitar and more", "price": 45, "cat": "Pets and Lessons", "page": "services-pet-lessons.html"}, {"name": "Computer Help and Setup", "desc": "New device setup and troubleshooting", "price": 60, "cat": "Pets and Lessons", "page": "services-pet-lessons.html"}];
+function addItem(btn, name, price) {
+  var qty = btn.parentElement.querySelector(".qty").value;
+  odAddToCart(STORE, name, price, qty);
+  refreshCart();
+}
+function runSearch() {
+  var q = document.getElementById("q").value.trim().toLowerCase();
+  var box = document.getElementById("results");
+  if (!q) { box.innerHTML = ""; return; }
+  var hits = ITEMS.filter(function (it) {
+    return (it.name + " " + it.desc + " " + it.cat).toLowerCase().indexOf(q) >= 0;
+  });
+  if (!hits.length) { box.innerHTML = '<p class="note">No matches. Try the request form below — if the service exists, AnyBit can still make it happen.</p>'; return; }
+  box.innerHTML = hits.map(function (it) {
+    var withM = odMoney(it.price * (1 + OPS_SETTINGS.MARKUP_RATE));
+    return '<div class="item"><div class="ii"><h3>' + odEsc(it.name) + '</h3><p>' + odEsc(it.desc) + ' · ' + odEsc(it.cat) + '</p>' +
+      '<p class="priceline">Provider price ' + odMoney(it.price) + ' · with markup <span class="mprice">' + withM + '</span></p></div>' +
+      '<input class="qty" type="number" value="1" min="1" aria-label="Quantity">' +
+      '<button class="add" type="button" onclick="addItem(this,\'' + it.name.replace(/'/g, "") + '\',' + it.price + ')">Add</button></div>';
+  }).join("");
+}
+function addRequest() {
+  var t = document.getElementById("reqText").value.trim();
+  var err = document.getElementById("reqErr");
+  if (!t) { err.textContent = "Write the service you need first."; err.hidden = false; return; }
+  err.hidden = true;
+  var where = document.getElementById("reqWhere").value.trim();
+  var when = document.getElementById("reqWhen").value.trim();
+  odAddToCart(STORE, "Custom service request (" + (when || "time to be set") + (where ? " — " + where : "") + "): " + t, 0, 1);
+  document.getElementById("reqText").value = "";
+  refreshCart();
+}
+function refreshCart() {
+  var sub = 0;
+  odCart().forEach(function (l) { sub += l.storePrice * l.qty; });
+  document.getElementById("cartCount").textContent = odCartCount() + (odCartCount() === 1 ? " item" : " items");
+  document.getElementById("cartSub").textContent = odMoney(sub);
+}
+function fillMarkup() {
+  document.querySelectorAll(".mprice").forEach(function (el) {
+    var p = parseFloat(el.getAttribute("data-p")) || 0;
+    el.textContent = odMoney(p * (1 + OPS_SETTINGS.MARKUP_RATE));
+  });
+}
+refreshCart();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

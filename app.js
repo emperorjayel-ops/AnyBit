@@ -62,7 +62,8 @@ var OD_STATUSES = ["Placed", "Finding delivery person", "Accepted", "Shopping", 
 /* Dispatch rules (set by Jay):
    1. A new order first pings delivery people available in the customer's area.
    2. If nobody in the area is available, it pings the Omni Rides people as the fallback pool.
-   3. Refund rule: if no one picks up the order within 10 minutes, the customer gets a refund. */
+   3. Refund rule: a refund happens only if no one picks up the order within 10 minutes.
+      If the order is delivered, there is no refund. */
 var OD_REFUND_MINUTES = 10;
 function odRefundDue(order) {
   if (!order || order.status === "Delivered" || order.status === "Refunded") return false;

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Services — Training and Certificates — AnyBit</title>
+<meta name="description" content="Training and certificate courses Omni-Present Solutions offers can be paid for in Bitcoin through AnyBit. Request the course you want — for example, security guard certification — and Omni-Present Solutions fills it. Pay in Bitcoin, PERFECTCERTS, WEALTHTICKET or BRICS COIN.">
+<meta name="theme-color" content="#070a14">
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="index.html">AnyBit</a><div class="om-links"><a href="user.html" aria-current="page">Order</a><a href="cart.html">Cart</a><a href="track.html">Track Order</a><a href="delivery/index.html">Delivery Side</a><a href="about.html">About</a><a href="terms.html">Terms</a></div><a class="om-back" href="services.html">← Back to Services</a></nav>
+<div class="wrap">
+  <header>
+    <div class="mark">OD</div>
+    <div><b>AnyBit</b><span>Services — Training and Certificates</span></div>
+  </header>
+
+  <div class="kicker">Services — category</div>
+  <h1>Training and Certificates</h1>
+  <p class="lede">Training and certificate courses Omni-Present Solutions offers can be paid for in Bitcoin through AnyBit — for example, the security guard certification, so the guards can pay for their certification in coin. These schools and providers do not take Bitcoin — AnyBit makes it happen: you pay in coin, and Omni-Present Solutions pays the provider. Same rules as any other service. Tell us the course you want below, and Omni-Present Solutions fills it. Looking for something else? <a href="services.html" style="color:#eef1ff">Search all services</a>.</p>
+
+  <div class="panel">
+    <h2>Request a course</h2>
+    <div class="fld"><label for="tCourse">Course wanted</label><textarea id="tCourse" rows="3" placeholder="The course or certification you want — for example, security guard certification"></textarea></div>
+    <div class="frow">
+      <div class="fld"><label for="tName">Your name</label><input type="text" id="tName" placeholder="Full name"></div>
+      <div class="fld"><label for="tWhen">When you need it</label><input type="text" id="tWhen" placeholder="Day and time, or start date"></div>
+    </div>
+    <button class="go" type="button" onclick="addTraining()">Add Course Request to Cart</button>
+    <p class="err" id="tErr" hidden></p>
+    <p class="note">The request goes in your cart at $0.00. Checkout confirms the request; Omni-Present Solutions fills the course and the price comes back to you, payable in coin the same as any order.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Scholarships</h2>
+    <p>Training costs can be covered by a scholarship paid in Bitcoin — including the God's Eye $20,000 scholarship. <a href="scholarships.html" style="color:#eef1ff">See Scholarships</a>.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Cart</h2>
+    <p><span id="cartCount">0 items</span> · provider-price subtotal <b id="cartSub" style="color:#f5c451">$0.00</b>. <a href="cart.html" style="color:#eef1ff">Go to cart &amp; checkout</a></p>
+  </div>
+
+  <footer>
+    <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · Contact: <a href="mailto:treasurerjayel@p3smartcity.com">treasurerjayel@p3smartcity.com</a></div>
+    <div style="margin-top:6px">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
+    <div style="margin-top:6px">Created by OPS' Broker</div>
+  </footer>
+</div>
+<script src="app.js"></script>
+<script>
+var STORE = "Services";
+function refreshCart() {
+  var sub = 0;
+  odCart().forEach(function (l) { sub += l.storePrice * l.qty; });
+  document.getElementById("cartCount").textContent = odCartCount() + (odCartCount() === 1 ? " item" : " items");
+  document.getElementById("cartSub").textContent = odMoney(sub);
+}
+function addTraining() {
+  var err = document.getElementById("tErr");
+  var course = document.getElementById("tCourse").value.trim();
+  var name = document.getElementById("tName").value.trim();
+  if (!course || !name) { err.textContent = "Add the course you want and your name first."; err.hidden = false; return; }
+  err.hidden = true;
+  var when = document.getElementById("tWhen").value.trim();
+  var label = "Training request — " + course + ", for " + name + (when ? ", " + when : "");
+  odAddToCart(STORE, label, 0, 1);
+  document.getElementById("tCourse").value = "";
+  refreshCart();
+}
+refreshCart();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>

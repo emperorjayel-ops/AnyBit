@@ -58,7 +58,7 @@
 
   <div class="panel">
     <h2>What happens next</h2>
-    <p>When you place the order, it first pings delivery people available in your area. If nobody in your area is available, the order then pings the Omni Rides people as the fallback pool. <b style="color:#eef1ff">Refund rule: if no one picks up your order within 10 minutes, you get a refund.</b></p>
+    <p>When you place the order, it first pings delivery people available in your area. If nobody in your area is available, the order then pings the Omni Rides people as the fallback pool. <b style="color:#eef1ff">Refund rule: if no one picks up your order within 10 minutes, you get a refund. If your order is delivered, there is no refund.</b></p>
     <button class="go" type="button" onclick="placeOrder()">Place Order</button>
     <p class="err" id="oErr" hidden></p>
     <div id="oDone"></div>
@@ -128,7 +128,7 @@ function placeOrder() {
   orders.push(order); odSaveOrders(orders); odSaveCart([]);
   renderLines(); recalc();
   document.getElementById("oDone").innerHTML = '<div class="okbox">Order <b>' + order.id + '</b> is placed and pinging delivery people in ' +
-    odEsc(area) + '. If nobody there is available, it pings the Omni Rides people next. If no one picks it up within 10 minutes, you get a refund. <a href="track.html" style="color:#eef1ff">Track your order</a>.</div>';
+    odEsc(area) + '. If nobody there is available, it pings the Omni Rides people next. If no one picks it up within 10 minutes, you get a refund. Once it is delivered, there is no refund. <a href="track.html" style="color:#eef1ff">Track your order</a>.</div>';
 }
 renderLines(); recalc(); showPay();
 </script>
