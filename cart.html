@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cart &amp; Checkout — AnyBit</title>
+<meta name="description" content="Check out with Bitcoin, PERFECTCERTS, WEALTHTICKET or BRICS COIN. Delivery fee $0.80 a mile. If no one picks up your order within 10 minutes, you get a refund.">
+<meta name="theme-color" content="#070a14">
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="index.html">AnyBit</a><div class="om-links"><a href="user.html">Order</a><a href="cart.html" aria-current="page">Cart</a><a href="track.html">Track Order</a><a href="delivery/index.html">Delivery Side</a><a href="about.html">About</a><a href="terms.html">Terms</a></div><a class="om-back" href="index.html">← Back to AnyBit</a></nav>
+<div class="wrap">
+  <header>
+    <div class="mark">OD</div>
+    <div><b>AnyBit</b><span>Cart &amp; Checkout</span></div>
+  </header>
+
+  <div class="kicker">Checkout</div>
+  <h1>Your order, <em>in coin.</em></h1>
+
+  <div class="panel">
+    <h2>Order summary</h2>
+    <div id="lines"></div>
+    <div class="kv"><span>Store prices</span><b id="tSub">$0.00</b></div>
+    <div class="kv"><span>Markup (<span id="tRate">11</span>%)</span><b id="tMarkup">$0.00</b></div>
+    <div class="kv"><span>Delivery fee ($0.80 a mile)</span><b id="tFee">$0.00</b></div>
+    <div class="kv"><span>Gratuity</span><b id="tGrat">$0.00</b></div>
+    <div class="kv total"><span>Total</span><b id="tTotal">$0.00</b></div>
+    <p class="note">Custom requests and venue bookings are priced when quoted or shopped, at the shelf price with the same markup. <button class="ghost" type="button" onclick="clearCart()">Clear cart</button></p>
+  </div>
+
+  <div class="panel">
+    <h2>Delivery details</h2>
+    <div class="frow">
+      <div class="fld"><label for="cName">Your name</label><input type="text" id="cName" autocomplete="name"></div>
+      <div class="fld"><label for="cPhone">Phone</label><input type="tel" id="cPhone" autocomplete="tel"></div>
+    </div>
+    <div class="frow">
+      <div class="fld"><label for="cMode">Pickup or delivery</label><select id="cMode" onchange="recalc()"><option value="delivery">Delivery</option><option value="pickup">Pickup</option></select></div>
+      <div class="fld"><label for="cArea">Your area (neighborhood or ZIP)</label><input type="text" id="cArea" placeholder="e.g. Fort Valley, 31030"></div>
+    </div>
+    <div class="fld"><label for="cAddr">Delivery address</label><input type="text" id="cAddr" placeholder="Street address"></div>
+    <div class="frow">
+      <div class="fld"><label for="cMiles">Delivery distance (miles)</label><input type="number" id="cMiles" min="0" step="0.1" value="5" oninput="recalc()"></div>
+      <div class="fld"><label for="cGrat">Gratuity for your delivery person (optional)</label><select id="cGrat" onchange="recalc()"><option value="0" selected>0% — none</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select></div>
+    </div>
+    <p class="note">Gratuity is optional — your delivery person is paid their rate either way, and any gratuity you choose goes to them and shows on the order. The delivery fee is calculated by distance at $0.80 a mile.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Pay — Bitcoin only, no cash</h2>
+    <p>Pay with Bitcoin, PERFECTCERTS, WEALTHTICKET, or BRICS COIN — no cash accepted. All payments run in BTC, on the Bitcoin blockchain. Payment goes to Omni-Present Solutions, Inc.; the delivery person gets paid from it.</p>
+    <div class="fld"><label for="cCoin">Payment coin</label><select id="cCoin" onchange="showPay()"><option>Bitcoin</option><option>PERFECTCERTS</option><option>WEALTHTICKET</option><option>BRICS COIN</option></select></div>
+    <div id="payBox"></div>
+    <p class="note">Every client must have a FinSwap account and a SoFi account. Never send a private key or seed phrase — AnyBit never asks for one.</p>
+  </div>
+
+  <div class="panel">
+    <h2>What happens next</h2>
+    <p>When you place the order, it first pings delivery people available in your area. If nobody in your area is available, the order then pings the Omni Rides people as the fallback pool. <b style="color:#eef1ff">Refund rule: if no one picks up your order within 10 minutes, you get a refund.</b></p>
+    <button class="go" type="button" onclick="placeOrder()">Place Order</button>
+    <p class="err" id="oErr" hidden></p>
+    <div id="oDone"></div>
+  </div>
+
+  <footer>
+    <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · Contact: <a href="mailto:treasurerjayel@p3smartcity.com">treasurerjayel@p3smartcity.com</a></div>
+    <div style="margin-top:6px">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
+    <div style="margin-top:6px">Created by OPS' Broker</div>
+  </footer>
+</div>
+<script src="app.js"></script>
+<script>
+function renderLines() {
+  var cart = odCart(), box = document.getElementById("lines");
+  if (!cart.length) { box.innerHTML = '<p>Your cart is empty. <a href="user.html" style="color:#eef1ff">Pick a store</a> and add items.</p>'; return; }
+  box.innerHTML = cart.map(function (l) {
+    var withM = l.storePrice * (1 + OPS_SETTINGS.MARKUP_RATE) * l.qty;
+    return '<div class="kv"><span>' + odEsc(l.store) + " — " + odEsc(l.name) + " × " + l.qty +
+      ' <span style="color:#6d7a9c">(store ' + odMoney(l.storePrice * l.qty) + ')</span></span><b>' + odMoney(withM) + '</b></div>';
+  }).join("");
+}
+function totals() {
+  return odTotals(odCart(), document.getElementById("cMiles").value, document.getElementById("cGrat").value, document.getElementById("cMode").value);
+}
+function recalc() {
+  var t = totals();
+  document.getElementById("tRate").textContent = Math.round(OPS_SETTINGS.MARKUP_RATE * 100);
+  document.getElementById("tSub").textContent = odMoney(t.subtotal);
+  document.getElementById("tMarkup").textContent = odMoney(t.markup);
+  document.getElementById("tFee").textContent = odMoney(t.fee);
+  document.getElementById("tGrat").textContent = odMoney(t.tip);
+  document.getElementById("tTotal").textContent = odMoney(t.total);
+}
+function clearCart() { odSaveCart([]); renderLines(); recalc(); }
+function showPay() {
+  var coin = document.getElementById("cCoin").value, box = document.getElementById("payBox");
+  if (coin === "Bitcoin") {
+    box.innerHTML = '<p style="margin-top:10px">Send the total, in Bitcoin, from your own wallet to the Omni-Present Solutions, Inc. address:</p><div class="addr">' + OPS_SETTINGS.BTC_ADDRESS + '</div><p class="note">Keep your transaction ID — it is your receipt on the blockchain.</p>';
+  } else {
+    box.innerHTML = '<p style="margin-top:10px">' + coin + ' is a Counterparty asset on the Bitcoin blockchain. Send the total, in ' + coin + ', from a Counterparty-compatible wallet — FinSwap Wallet — to the same Omni-Present Solutions, Inc. Bitcoin address:</p><div class="addr">' + OPS_SETTINGS.BTC_ADDRESS + '</div><p class="note">Keep your transaction ID — it is your receipt on the blockchain.</p>';
+  }
+}
+function placeOrder() {
+  var err = document.getElementById("oErr");
+  var cart = odCart();
+  if (!cart.length) { err.textContent = "Your cart is empty — add items from a store first."; err.hidden = false; return; }
+  var name = document.getElementById("cName").value.trim();
+  var area = document.getElementById("cArea").value.trim();
+  var mode = document.getElementById("cMode").value;
+  var addr = document.getElementById("cAddr").value.trim();
+  if (!name || !area || (mode === "delivery" && !addr)) {
+    err.textContent = "Add your name, your area, and (for delivery) your address — the area is what the order pings first.";
+    err.hidden = false; return;
+  }
+  err.hidden = true;
+  var t = totals();
+  var orders = odOrders();
+  var order = {
+    id: "OD-" + Date.now().toString(36).toUpperCase(),
+    placedAt: Date.now(), name: name, phone: document.getElementById("cPhone").value.trim(),
+    mode: mode, area: area, address: addr,
+    miles: parseFloat(document.getElementById("cMiles").value) || 0,
+    lines: cart, totals: t, coin: document.getElementById("cCoin").value,
+    status: "Finding delivery person", pool: "Area delivery people"
+  };
+  orders.push(order); odSaveOrders(orders); odSaveCart([]);
+  renderLines(); recalc();
+  document.getElementById("oDone").innerHTML = '<div class="okbox">Order <b>' + order.id + '</b> is placed and pinging delivery people in ' +
+    odEsc(area) + '. If nobody there is available, it pings the Omni Rides people next. If no one picks it up within 10 minutes, you get a refund. <a href="track.html" style="color:#eef1ff">Track your order</a>.</div>';
+}
+renderLines(); recalc(); showPay();
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
