@@ -15,7 +15,7 @@
     ".od-gate{position:fixed;inset:0;z-index:2147483600;overflow-y:auto;background:radial-gradient(1200px 600px at 80% -10%,rgba(245,196,81,.14),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(55,224,200,.10),transparent 55%),#070a14;color:#eef1ff;font-family:\"Avenir Next\",\"Segoe UI\",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding:28px 16px 48px}",
     ".od-gate .od-box{max-width:460px;margin:0 auto}",
     ".od-gate .od-brandrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}",
-    ".od-gate .od-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#f5c451,#a8743f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#17100d;font-size:17px;flex:none}",
+    ".od-gate .od-mark{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}",
     ".od-gate .od-brandrow b{font-size:19px;letter-spacing:.2px;display:block}",
     ".od-gate .od-brandrow span{display:block;font-size:12.5px;color:#a7b0d0;font-weight:500}",
     ".od-gate .od-kicker{color:#f5c451;font-size:12.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}",
@@ -56,7 +56,7 @@
     gate.className = "od-gate";
     gate.innerHTML =
       '<div class="od-box">' +
-      '<div class="od-brandrow"><div class="od-mark">OD</div><div><b>AnyBit</b><span>Omni-Present Solutions, Inc.</span></div></div>' +
+      '<div class="od-brandrow"><img class="od-mark" src="logo.jpg" alt="AnyBit logo"><div><b>AnyBit</b><span>Omni-Present Solutions, Inc.</span></div></div>' +
       '<div class="od-kicker">Members only</div>' +
       '<h1>Food, groceries and store runs — <em>paid in crypto.</em></h1>' +
       '<p class="od-lede">AnyBit is free to join. Create your free account — or sign in — to open the app. Every client must have a FinSwap account and a SoFi account.</p>' +

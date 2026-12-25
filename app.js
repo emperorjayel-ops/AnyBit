@@ -15,7 +15,7 @@ var OPS_SETTINGS = {
   APP_PRICE: "$1.99",
   MARKUP_RATE: 0.11,               /* <-- THE markup setting (placeholder, pending Jay's rate) */
   DELIVERY_FEE_PER_MILE: 0.80,     /* $0.80 per mile, by distance — the customer delivery fee and the delivery person's per-mile pay */
-  MIN_AVG_PAYOUT: 20,              /* delivery side: average payout per delivery is $20 or more */
+  MIN_ORDER: 30,                   /* minimum order: an order's items must total $30 or more (marked-up prices) */
   BTC_ADDRESS: "167g9GWFn3LwsgP75NzbGXJ6MKWNgd4Lno",
   COINS: ["Bitcoin", "PERFECTCERTS", "WEALTHTICKET", "BRICS COIN"]
 };
@@ -56,6 +56,12 @@ function odTotals(lines, miles, gratuityPct, mode) {
   var tip = (sub + markup) * pct / 100;
   return { subtotal: sub, markup: markup, fee: fee, tip: tip, gratuityPct: pct, total: sub + markup + fee + tip };
 }
+
+/* Minimum order (Jay, Dec 25): an order's items must total $30 or more at the
+   marked-up prices the customer pays (store prices + markup). The delivery
+   fee and gratuity do not count toward the $30. */
+function odItemsTotal(lines) { var t = odTotals(lines, 0, 0, "pickup"); return t.subtotal + t.markup; }
+function odMinShort(lines) { return Math.max(0, OPS_SETTINGS.MIN_ORDER - odItemsTotal(lines || [])); }
 
 var OD_STATUSES = ["Placed", "Finding delivery person", "Accepted", "Shopping", "Out for delivery", "Delivered"];
 

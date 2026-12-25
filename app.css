@@ -5,7 +5,7 @@
 body{background:radial-gradient(1200px 600px at 80% -10%,rgba(245,196,81,.14),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(55,224,200,.10),transparent 55%),var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1020px;margin:0 auto;padding:28px 20px 40px}
 header{display:flex;align-items:center;gap:12px;padding:6px 0 22px}
-.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#a8743f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#17100d;font-size:17px;flex:none}
+.mark{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
 header b{font-size:19px;letter-spacing:.2px}
 header span{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
 .kicker{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}
