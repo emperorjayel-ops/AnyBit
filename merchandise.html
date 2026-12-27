@@ -47,6 +47,7 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin
 <div class="hero">
   <h1>Merchandise</h1>
   <p>Official Tartarian World Market Trade Show and OPS Juniors merchandise. Bitcoin only — no cash. Prices below are store prices; the site's usual markup is added at checkout, as shown on each item.</p>
+  <p>Apparel comes in the line's matching colors — black is the anchor, with purple and green for the dark gold designs. The photo shows the first color listed for each item, and the price is the same in every color.</p>
 </div>
 <div class="shelf">
   <h2>Tartarian World Market Trade Show</h2>
@@ -54,32 +55,36 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin
   <div class="item">
     <img class="product-img" src="images/merch/event-shirt-front-back.png" alt="Tartarian World Market Trade Show Event Shirt, black tee — front and back views">
     <h3>Event Shirt</h3>
-    <p>Black tee with the OPS logo on the front and a big back piece.</p>
+    <p>Black tee with the OPS logo on the front and a big back piece. Also available in purple and green — the dark gold back piece matches all three.</p>
     <p class="priceline">Store price $15.29 with markup <span class="price" data-p="15.29">$16.97</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Black</option><option>Purple</option><option>Green</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Event Shirt',15.29)">Add</button></div>
   </div>
   <div class="item">
     <img class="product-img" src="images/merch/staff-shirt-front-back.png" alt="Tartarian World Market Trade Show Staff Shirt, purple tee — front and back views">
     <h3>Staff Shirt</h3>
-    <p>Purple tee with STAFF on the back.</p>
+    <p>Purple tee with STAFF on the back. Also available in black and green.</p>
     <p class="priceline">Store price $15.29 with markup <span class="price" data-p="15.29">$16.97</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Purple</option><option>Black</option><option>Green</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Staff Shirt',15.29)">Add</button></div>
   </div>
   <div class="item">
     <img class="product-img" src="images/merch/media-generation-product-photo-of-a-premium-bla-0-90051f6e-f004-46ac-baed-837edbc6614e.webp" alt="Tartarian World Market Trade Show Staff Polo, black">
     <h3>Staff Polo</h3>
-    <p>Black staff polo.</p>
+    <p>Black staff polo. Also available in purple and green.</p>
     <p class="priceline">Store price $15.29 with markup <span class="price" data-p="15.29">$16.97</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Black</option><option>Purple</option><option>Green</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Staff Polo',15.29)">Add</button></div>
   </div>
   <div class="item">
     <img class="product-img" src="images/merch/media-generation-product-photo-of-a-premium-hea-0-23573389-a8a1-4b8b-8e76-880a509f1248.webp" alt="Tartarian World Market Trade Show Hoodie, black with logo on the chest">
     <h3>Hoodie</h3>
-    <p>Black hoodie with the logo on the chest.</p>
+    <p>Black hoodie with the logo on the chest. Also available in purple and green.</p>
     <p class="priceline">Store price $25.58 with markup <span class="price" data-p="25.58">$28.39</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Black</option><option>Purple</option><option>Green</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Hoodie',25.58)">Add</button></div>
   </div>
@@ -94,8 +99,9 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin
   <div class="item">
     <img class="product-img" src="images/merch/media-generation-product-photo-of-a-black-baseb-0-190636b9-1ca6-4f63-9f88-f9dd692fefe6.webp" alt="Tartarian World Market Trade Show Cap, black with embroidered logo">
     <h3>Cap</h3>
-    <p>Black cap with embroidered logo.</p>
+    <p>Black cap with embroidered logo. Also available in purple and green.</p>
     <p class="priceline">Store price $20.00 with markup <span class="price" data-p="20.00">$22.20</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Black</option><option>Purple</option><option>Green</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>One Size (Adjustable)</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Cap',20.00)">Add</button></div>
   </div>
@@ -105,16 +111,18 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin
   <div class="item">
     <img class="product-img" src="images/merch/media-generation-front-view-of-a-kids-oversized-0-609aed27-71b5-40f5-a981-a8f9c75f2596.webp" alt="OPS Juniors Hoodie and Jogger Set, black">
     <h3>Hoodie + Jogger Set</h3>
-    <p>Black hoodie and jogger set for juniors.</p>
+    <p>Black hoodie and jogger set for juniors. Also available in purple and green.</p>
     <p class="priceline">Store price $25.58 with markup <span class="price" data-p="25.58">$28.39</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Black</option><option>Purple</option><option>Green</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>Youth XS (4-5)</option><option>Youth S (6-7)</option><option>Youth M (8)</option><option>Youth L (10-12)</option><option>Youth XL (14-16)</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Hoodie + Jogger Set',25.58)">Add</button></div>
   </div>
   <div class="item">
     <img class="product-img" src="images/merch/media-generation-back-view-of-a-kids-color-bloc-0-d1952297-7525-4ef2-8105-89cb57a6c59b.webp" alt="OPS Juniors Color-Block Tee, purple and green — back view">
     <h3>Color-Block Tee</h3>
-    <p>Purple and green color-block tee with a back design.</p>
+    <p>Purple and green color-block tee with a back design. Also available in black/green and black/purple — the same color-block design in the line's other matching pairings.</p>
     <p class="priceline">Store price $15.29 with markup <span class="price" data-p="15.29">$16.97</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Purple/Green</option><option>Black/Green</option><option>Black/Purple</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>Youth XS (4-5)</option><option>Youth S (6-7)</option><option>Youth M (8)</option><option>Youth L (10-12)</option><option>Youth XL (14-16)</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Color-Block Tee',15.29)">Add</button></div>
   </div>
@@ -153,8 +161,9 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin
   <div class="item">
     <img class="product-img" src="images/merch/media-generation-product-photo-showing-front-an-0-cd81321a-5534-4961-b40c-ca7b4e3a8f49.webp" alt="OPS Juniors Mentor Polo, black — front and back views">
     <h3>Mentor Polo</h3>
-    <p>Black mentor polo with MENTOR in a front arch and a back design.</p>
+    <p>Black mentor polo with MENTOR in a front arch and a back design. Also available in purple and green.</p>
     <p class="priceline">Store price $15.29 with markup <span class="price" data-p="15.29">$16.97</span></p>
+    <div class="sizerow"><label>Color: <select class="color"><option>Black</option><option>Purple</option><option>Green</option></select></label></div>
     <div class="sizerow"><label>Size: <select class="size"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></label></div>
     <div class="qtyrow"><label>Qty <input class="qty" type="number" value="1" min="1"></label><button onclick="addMerch(this,'Mentor Polo',15.29)">Add</button></div>
   </div>
@@ -188,8 +197,12 @@ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin
 function addMerch(btn, name, price){
   var card = btn.closest('.item');
   var sizeEl = card ? card.querySelector('.size') : null;
+  var colorEl = card ? card.querySelector('.color') : null;
   var size = sizeEl ? sizeEl.value : '';
-  var fullName = size && size !== 'One Size' && size !== 'One Size (Adjustable)' ? name + ' — Size ' + size : name;
+  var color = colorEl ? colorEl.value : '';
+  var fullName = name;
+  if (color) fullName += ' — ' + color;
+  if (size && size !== 'One Size' && size !== 'One Size (Adjustable)') fullName += ' — Size ' + size;
   addItem(btn, fullName, price);
 }
 </script>
