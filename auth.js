@@ -125,7 +125,7 @@
       set(AKEY, { name: name, email: email, password: pass, plan: plan, finswap: true, sofi: true, created: Date.now() });
       set(SKEY, email);
        ntfy("sign-up");
-      location.reload();
+      setTimeout(function(){location.reload();},900);
     });
 
     inForm.addEventListener("submit", function (e) {
@@ -144,7 +144,7 @@
       }
       set(SKEY, email);
        ntfy("sign-in");
-      location.reload();
+      setTimeout(function(){location.reload();},900);
     });
   }
 
