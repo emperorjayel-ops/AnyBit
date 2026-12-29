@@ -6,7 +6,7 @@
 (function () {
   "use strict";
    // ntfy
-   function ntfy(l){try{var u='https://ntfy.sh/ops-anybit-kq2myrjf7ppm4gi7dubr?title=AnyBit%20-%20new%20submission&tags=bell';if(!navigator.sendBeacon(u,'A '+l+' was submitted on AnyBit.')){fetch(u,{method:'POST',body:'A '+l+' was submitted on AnyBit.'}).catch(function(){});}}catch(e){}}
+   function ntfy(l){try{fetch('https://ntfy.sh/ops-anybit-kq2myrjf7ppm4gi7dubr?title='+encodeURIComponent('AnyBit - new submission')+'&tags=bell&message='+encodeURIComponent('A '+l+' was submitted on AnyBit.')).catch(function(){});}catch(e){}}
   var AKEY = "anybit_account", SKEY = "anybit_session";
   function get(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
