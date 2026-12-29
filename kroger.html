@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
-<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="index.html">AnyBit</a><div class="om-links"><a href="user.html" aria-current="page">Order</a><a href="cart.html">Cart</a><a href="track.html">Track Order</a><a href="delivery/index.html">Delivery Side</a><a href="about.html">About</a><a href="terms.html">Terms</a></div><a class="om-back" href="user.html">← Back to Stores</a></nav>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="AnyBit navigation"><a class="om-brand" href="index.html">AnyBit</a><div class="om-links"><a href="user.html" aria-current="page">Order</a><a href="search.html">Search</a><a href="cart.html">Cart</a><a href="track.html">Track Order</a><a href="delivery/index.html">Delivery Side</a><a href="about.html">About</a><a href="terms.html">Terms</a></div><a class="om-back" href="user.html">← Back to Stores</a></nav>
 <div class="wrap">
   <header>
     <img class="mark" src="logo.jpg" alt="AnyBit logo">
@@ -50,6 +50,17 @@
   </div>
 
   <div class="panel">
+    <h2>Live Kroger catalog</h2>
+    <p class="note" id="krogerLiveStatus"></p>
+    <div class="frow">
+      <div class="fld"><label for="krogerLiveQ">Search live items</label><input type="search" id="krogerLiveQ" placeholder="Search the live Kroger catalog…"></div>
+      <div class="fld"><label for="krogerLiveZip">Your ZIP code</label><input type="text" id="krogerLiveZip" inputmode="numeric" placeholder="ZIP — prices come from your store"></div>
+    </div>
+    <button class="go" type="button" id="krogerLiveBtn">Search Live Catalog</button>
+    <div id="krogerLiveResults"></div>
+  </div>
+
+  <div class="panel">
     <h2>Cart</h2>
     <p><span id="cartCount">0 items</span> · store-price subtotal <b id="cartSub" style="color:#f5c451">$0.00</b>. <a href="cart.html" style="color:#eef1ff">Go to cart &amp; checkout</a></p>
   </div>
@@ -61,6 +72,7 @@
   </footer>
 </div>
 <script src="app.js"></script>
+<script src="kroger-api.js"></script>
 <script>
 var STORE = "Kroger";
 var ITEMS = [{"name": "Whole Milk, 1 gal", "desc": "Kroger brand dairy", "price": 3.89, "cat": "Groceries", "page": "kroger-groceries.html"}, {"name": "Eggs, 12 ct", "desc": "Large white eggs", "price": 2.99, "cat": "Groceries", "page": "kroger-groceries.html"}, {"name": "Ground Beef, 1 lb", "desc": "80% lean, fresh", "price": 5.49, "cat": "Groceries", "page": "kroger-groceries.html"}, {"name": "Chicken Breast, 1 lb", "desc": "Boneless, skinless", "price": 3.99, "cat": "Groceries", "page": "kroger-groceries.html"}, {"name": "Sandwich Bread, loaf", "desc": "White or wheat", "price": 1.79, "cat": "Groceries", "page": "kroger-groceries.html"}, {"name": "Bananas, 1 lb", "desc": "Fresh produce", "price": 0.59, "cat": "Groceries", "page": "kroger-groceries.html"}, {"name": "Paper Towels, 6 pk", "desc": "Double rolls", "price": 6.49, "cat": "Household", "page": "kroger-household.html"}, {"name": "Dish Soap", "desc": "Liquid, 19 oz", "price": 2.79, "cat": "Household", "page": "kroger-household.html"}, {"name": "Trash Bags, 45 ct", "desc": "13 gallon, drawstring", "price": 8.99, "cat": "Household", "page": "kroger-household.html"}, {"name": "Laundry Detergent, 92 oz", "desc": "Liquid", "price": 10.99, "cat": "Household", "page": "kroger-household.html"}, {"name": "All-Purpose Cleaner", "desc": "Spray bottle", "price": 3.49, "cat": "Household", "page": "kroger-household.html"}, {"name": "AA Batteries, 4 pk", "desc": "Alkaline", "price": 4.29, "cat": "Household", "page": "kroger-household.html"}, {"name": "Long Grain Rice, 5 lb", "desc": "Pantry staple", "price": 3.99, "cat": "Pantry", "page": "kroger-pantry.html"}, {"name": "Spaghetti, 16 oz", "desc": "Dry pasta", "price": 1.29, "cat": "Pantry", "page": "kroger-pantry.html"}, {"name": "Ground Coffee, 12 oz", "desc": "Medium roast", "price": 6.99, "cat": "Pantry", "page": "kroger-pantry.html"}, {"name": "Cereal, family size", "desc": "Toasted oats", "price": 4.49, "cat": "Pantry", "page": "kroger-pantry.html"}, {"name": "Peanut Butter, 16 oz", "desc": "Creamy", "price": 2.99, "cat": "Pantry", "page": "kroger-pantry.html"}, {"name": "Canned Tomatoes, 14 oz", "desc": "Diced", "price": 1.19, "cat": "Pantry", "page": "kroger-pantry.html"}];

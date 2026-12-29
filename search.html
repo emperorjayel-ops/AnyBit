@@ -35,6 +35,14 @@
   </div>
 
   <div class="panel">
+    <h2>Best Buy — live catalog</h2>
+    <p class="note" id="bbStatus"></p>
+    <div class="searchbar"><input type="search" id="bbQ" placeholder="Search Best Buy live — try headphones, laptop, TV…" aria-label="Search the live Best Buy catalog"></div>
+    <button class="go" type="button" id="bbBtn">Search Best Buy</button>
+    <div id="bbResults"></div>
+  </div>
+
+  <div class="panel">
     <h2>Cart</h2>
     <p><span id="cartCount">0 items</span> · store-price subtotal <b id="cartSub" style="color:#f5c451">$0.00</b>. <a href="cart.html" style="color:#eef1ff">Go to cart &amp; checkout</a></p>
   </div>
@@ -47,6 +55,7 @@
 </div>
 <script src="app.js"></script>
 <script src="catalog.js"></script>
+<script src="bestbuy-api.js"></script>
 <script>
 function addItem(btn, store, name, price) {
   var qty = btn.parentElement.querySelector(".qty").value;
