@@ -23,17 +23,17 @@
   <p class="lede">Two ways to get an order on AnyBit: Local Delivery — a delivery person picks it up in-store and brings it to your door — or Drop-Ship, where the supplier ships the item straight to your address. You choose at checkout, on every order. These are the supplier channels AnyBit is connecting; each shelf fills with that supplier's products and prices when its connection goes live.</p>
 
   <div class="cards">
-    <a class="card" href="dropship-cj.html"><h2>CJ Dropshipping</h2><p>General-merchandise drop-ship supplier. Order here and CJ Dropshipping ships the item straight to your address.</p><span class="go">Open the Shelf</span></a>
-    <a class="card" href="dropship-eprolo.html"><h2>EPROLO</h2><p>Drop-ship supplier for general merchandise. Order here and EPROLO ships the item straight to your address.</p><span class="go">Open the Shelf</span></a>
-    <a class="card" href="dropship-aliexpress.html"><h2>AliExpress</h2><p>Marketplace drop-ship channel. Order here and the AliExpress seller ships the item straight to your address.</p><span class="go">Open the Shelf</span></a>
-    <a class="card" href="dropship-printful.html"><h2>Printful</h2><p>Print-on-demand supplier. Items are made when you order them, and Printful ships them straight to your address.</p><span class="go">Open the Shelf</span></a>
-    <a class="card" href="dropship-printify.html"><h2>Printify</h2><p>Print-on-demand supplier. Items are made when you order them, and Printify's print providers ship them straight to your address.</p><span class="go">Open the Shelf</span></a>
+    <a class="card" href="dropship-cj.html"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80&auto=format&fit=crop" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 8px 0"><h2>CJ Dropshipping</h2><p>General-merchandise drop-ship supplier. Order here and CJ Dropshipping ships the item straight to your address.</p><span class="go">Open the Shelf</span></a>
+    <a class="card" href="dropship-eprolo.html"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 8px 0"><h2>EPROLO</h2><p>Drop-ship supplier for general merchandise. Order here and EPROLO ships the item straight to your address.</p><span class="go">Open the Shelf</span></a>
+    <a class="card" href="dropship-aliexpress.html"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 8px 0"><h2>AliExpress</h2><p>Marketplace drop-ship channel. Order here and the AliExpress seller ships the item straight to your address.</p><span class="go">Open the Shelf</span></a>
+    <a class="card" href="dropship-printful.html"><img src="images/merch/event-shirt-front-back.png" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 8px 0"><h2>Printful</h2><p>Print-on-demand supplier. Items are made when you order them, and Printful ships them straight to your address.</p><span class="go">Open the Shelf</span></a>
+    <a class="card" href="dropship-printify.html"><img src="images/merch/event-shirt-front-back.png" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 8px 0"><h2>Printify</h2><p>Print-on-demand supplier. Items are made when you order them, and Printify's print providers ship them straight to your address.</p><span class="go">Open the Shelf</span></a>
   </div>
 
   <div class="panel">
     <h2>API connections</h2>
     <p>Every outside catalog AnyBit is wiring in, and where each one stands — in plain words. A shelf fills with that source's products and prices only when its connection goes live; until then the shelf takes requests. Every price on a live shelf shows both numbers, like every AnyBit store: the source price and the AnyBit price with the 11% markup, flat on everything.</p>
-    <div id="apiList"></div>
+    <details><summary>Show all API connections</summary><div id="apiList"></div></details>
   </div>
 
   <div class="panel">
@@ -57,7 +57,7 @@
 document.getElementById("cartCount").textContent = odCartCount() + (odCartCount() === 1 ? " item" : " items");
 document.getElementById("apiList").innerHTML = API_SOURCES.map(function (s) {
   var shelf = s.shelf ? ' · <a href="' + s.shelf + '" style="color:#eef1ff">Open the shelf</a>' : "";
-  return '<p><b style="color:#eef1ff">' + odEsc(s.name) + '</b> — ' + odEsc(s.category) + '. ' + odEsc(s.status) + '.' + shelf + '</p>';
+  var im={"CJ Dropshipping":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80&auto=format&fit=crop","EPROLO":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop","AliExpress":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop","Printful":"images/merch/event-shirt-front-back.png","Printify":"images/merch/event-shirt-front-back.png","Alibaba":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop","Kroger":"https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop","Best Buy":"https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800&q=80&auto=format&fit=crop"}[s.name]||"";return '<p>'+(im?'<img src="'+im+'" style="width:40px;height:40px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px" alt="">':'')+'<b style="color:#eef1ff">' + odEsc(s.name) + '</b> — ' + odEsc(s.category) + '. ' + odEsc(s.status) + '.' + shelf + '</p>';
 }).join("");
 </script>
 <script src="auth.js"></script>
