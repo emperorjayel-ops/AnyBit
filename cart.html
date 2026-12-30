@@ -35,7 +35,7 @@
   </div>
 
   <div class="panel">
-    <h2>Delivery details</h2>
+    <details><summary>Delivery details — open to fill in</summary><h2>Delivery details</h2>
     <div class="fld"><label for="cFulfill">How the order gets to you</label><select id="cFulfill" onchange="syncFulfill()"><option value="local">Local Delivery — a delivery person picks it up in-store</option><option value="dropship">Drop-Ship — the supplier ships it to you</option></select></div>
     <p class="note" id="fulfillNote">Local Delivery: a delivery person shops your order at the store and brings it to your door — $0.80 a mile, gratuity optional.</p>
     <div class="frow">
@@ -55,8 +55,8 @@
   </div>
 
   <div class="panel">
-    <h2>Pay — Bitcoin only, no cash</h2>
-    <p>Pay with Bitcoin, PERFECTCERTS, WEALTHTICKET, or BRICS COIN — no cash accepted. All payments run in BTC, on the Bitcoin blockchain. Payment goes to Omni-Present Solutions, Inc.; the delivery person gets paid from it.</p>
+    <details><summary>Pay — Bitcoin only, no cash</summary><h2>Pay — Bitcoin only, no cash</h2>
+    <p><img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800&q=80&auto=format&fit=crop" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px;float:left;margin:0 12px 8px 0">Pay with Bitcoin, PERFECTCERTS, WEALTHTICKET, or BRICS COIN — no cash accepted. All payments run in BTC, on the Bitcoin blockchain. Payment goes to Omni-Present Solutions, Inc.; the delivery person gets paid from it.</p>
     <div class="fld"><label for="cCoin">Payment coin</label><select id="cCoin" onchange="showPay()"><option>Bitcoin</option><option>PERFECTCERTS</option><option>WEALTHTICKET</option><option>BRICS COIN</option></select></div>
     <div id="payBox"></div>
     <p class="note">Every client must have a FinSwap account and a SoFi account. Never send a private key or seed phrase — AnyBit never asks for one.</p>
@@ -79,12 +79,12 @@
 </div>
 <script src="app.js"></script>
 <script>
-function renderLines() {
+function simg(s){var m={"Kroger":"https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop","Best Buy":"https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800&q=80&auto=format&fit=crop","CJ Dropshipping":"https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80&auto=format&fit=crop","Walmart":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop","Dollar Tree":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format&fit=crop","Printful":"images/merch/event-shirt-front-back.png","Printify":"images/merch/event-shirt-front-back.png","Smith's":"https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80&auto=format&fit=crop","Liquor Store":"https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=800&q=80&auto=format&fit=crop"};var u=m[s]||"";if(!u&&s){if(s.indexOf("Kroger")>-1||s.indexOf("Smith")>-1)u=m["Kroger"];else if(s.indexOf("Best Buy")>-1)u=m["Best Buy"];else if(s.indexOf("CJ")>-1)u=m["CJ Dropshipping"];else if(s.indexOf("Walmart")>-1||s.indexOf("Dollar")>-1)u=m["Walmart"];else if(s.indexOf("Print")>-1)u=m["Printful"];else if(s.indexOf("Liquor")>-1)u=m["Liquor Store"];}return u?'<img src="'+u+'" style="width:28px;height:28px;object-fit:cover;border-radius:6px;vertical-align:-6px;margin-right:6px" alt="">':"";}function renderLines() {
   var cart = odCart(), box = document.getElementById("lines");
   if (!cart.length) { box.innerHTML = '<p>Your cart is empty. <a href="user.html" style="color:#eef1ff">Pick a store</a> and add items.</p>'; return; }
   box.innerHTML = cart.map(function (l) {
     var withM = l.storePrice * (1 + OPS_SETTINGS.MARKUP_RATE) * l.qty;
-    return '<div class="kv"><span>' + odEsc(l.store) + " — " + odEsc(l.name) + " × " + l.qty +
+    return '<div class="kv"><span>' + simg(l.store) + odEsc(l.store) + " — " + odEsc(l.name) + " × " + l.qty +
       ' <span style="color:#6d7a9c">(store ' + odMoney(l.storePrice * l.qty) + ')</span></span><b>' + odMoney(withM) + '</b></div>';
   }).join("");
 }
